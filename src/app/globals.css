@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/*
+ * Intelle brand palette: Intelle Black #000000, Intelle White #FEFEFD,
+ * Intelle Red #F0352E. Other values are tints/shades of these, chosen
+ * to keep text at WCAG AA contrast.
+ */
+@theme {
+  /* Dark surfaces */
+  --color-ink: #000000; /* Intelle Black: page background */
+  --color-ink-soft: #0b0b0b; /* alternating dark sections */
+  --color-surface: #121212; /* cards on dark */
+  --color-line: #2a2a2a; /* borders and dividers on dark */
+
+  /* Red */
+  --color-brand: #f0352e; /* Intelle Red: accents, rules, icons, red text on black (5.25:1) */
+  --color-brand-strong: #d42a24; /* button fills; white text passes AA (5.01:1) */
+  --color-brand-dark: #b21f1a; /* button hover, red text on light backgrounds (5.98:1) */
+
+  /* Light surfaces and text */
+  --color-paper: #fefefd; /* Intelle White: text on dark */
+  --color-cloud: #f1f1ef; /* light section background */
+  --color-muted: #a3a3a3; /* secondary text on dark (8.3:1) */
+
+  /* Hanken Grotesk for everything; display is kept separate so headings can diverge later. */
+  --font-sans: var(--font-hanken-grotesk), system-ui, sans-serif;
+  --font-display: var(--font-hanken-grotesk), system-ui, sans-serif;
+
+  /* Hero slideshow: each progress bar fills over one slide's duration. */
+  --animate-slide-progress: slide-progress 6s linear forwards;
+
+  @keyframes slide-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Rotating badge in the closing call-to-action. */
+  --animate-spin-slow: spin 30s linear infinite;
+
+  /* Infinite strip: content is rendered twice, so sliding by half loops seamlessly. */
+  --animate-marquee: marquee 32s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* Laptop screens with little height: used to compact the full-screen home hero. */
+@custom-variant short (@media (max-height: 820px));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Keeps anchor targets clear of the fixed floating header. */
+    scroll-padding-top: 6.5rem;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
