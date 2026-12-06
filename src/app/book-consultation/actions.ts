@@ -1,0 +1,63 @@
+"use server";
+
+import {
+  CONSULTATION_FIELDS,
+  deliverConsultation,
+  parseConsultation,
+  todayInLagos,
+  type ConsultationFieldErrors,
+} from "@/lib/consultation";
+import { readFields } from "@/lib/form-data";
+
+export type ConsultationFormState = {
+  status: "idle" | "success" | "error";
+  message: string;
+  fieldErrors: ConsultationFieldErrors;
+  /** Submitted values echoed back so the form can be refilled after an error. */
+  values: Record<string, string>;
+};
+
+const SUCCESS_MESSAGE =
+  "Thank you. We've received your request and will email you to confirm a time.";
+
+export async function requestConsultation(
+  _previous: ConsultationFormState,
+  formData: FormData,
+): Promise<ConsultationFormState> {
+  const values = readFields(formData, CONSULTATION_FIELDS);
+  const parsed = parseConsultation(formData, { today: todayInLagos(new Date()) });
+
+  if (!parsed.ok) {
+    // Bots that fill the honeypot get a normal-looking reply and nothing is sent.
+    if (parsed.isSpam) {
+      return { status: "success", message: SUCCESS_MESSAGE, fieldErrors: {}, values: {} };
+    }
+    return {
+      status: "error",
+      message: "Please check the highlighted fields and try again.",
+      fieldErrors: parsed.fieldErrors,
+      values,
+    };
+  }
+
+  // Bookings can go to their own destination (e.g. a calendar tool); otherwise they share the contact webhook.
+  const delivery = await deliverConsultation(parsed.consultation, {
+    webhookUrl: process.env.CONSULTATION_WEBHOOK_URL || process.env.CONTACT_WEBHOOK_URL,
+  });
+
+  if (!delivery.ok) {
+    console.error(
+      "[book-consultation] request delivery failed:",
+      delivery.reason === "failed" ? delivery.detail : delivery.reason,
+    );
+    return {
+      status: "error",
+      message:
+        "Sorry, we couldn't send your request just now. Please try again in a few minutes.",
+      fieldErrors: {},
+      values,
+    };
+  }
+
+  return { status: "success", message: SUCCESS_MESSAGE, fieldErrors: {}, values: {} };
+}
