@@ -49,6 +49,40 @@ export const primaryNav: readonly NavItem[] = [
   { label: "Partners", href: "/partners" },
 ];
 
+export interface ContactDetails {
+  email: string;
+  /** Shown on the contact page only when set, e.g. "+234 801 234 5678". */
+  phone?: string;
+}
+
+export const contactDetails: ContactDetails = {
+  email: "hello@intelle.ng",
+  // TODO(before launch): replace this placeholder with Intelle's real phone number.
+  phone: "+234 000 000 0000",
+};
+
+export type SocialPlatform = "instagram" | "linkedin" | "x" | "facebook";
+
+export interface SocialLink {
+  platform: SocialPlatform;
+  label: string;
+  href: string;
+}
+
+// TODO(before launch): replace each placeholder URL with Intelle's real profile,
+// e.g. "https://www.instagram.com/<handle>", and delete any platform you don't use.
+export const socialLinks: readonly SocialLink[] = [
+  { platform: "instagram", label: "Instagram", href: "https://www.instagram.com/" },
+  { platform: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/" },
+  { platform: "x", label: "X", href: "https://x.com/" },
+  { platform: "facebook", label: "Facebook", href: "https://www.facebook.com/" },
+];
+
+/** Digits-only `tel:` link for a display phone number, keeping a leading "+". */
+export function telHref(phone: string): string {
+  return `tel:${phone.replace(/(?!^\+)[^\d]/g, "")}`;
+}
+
 /** General enquiries: a free-form message. */
 export const contactNav: NavItem = { label: "Contact us", href: "/contact" };
 

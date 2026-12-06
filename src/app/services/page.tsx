@@ -80,7 +80,10 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <CtaBand heading="Ready to make your next property transaction verifiable and protected?" />
+      <CtaBand
+        heading="Ready to make your next property transaction"
+        headingAccent="verifiable and protected?"
+      />
     </>
   );
 }

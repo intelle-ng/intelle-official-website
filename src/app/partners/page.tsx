@@ -4,6 +4,7 @@ import handshake from "@/assets/images/partners-handshake.jpg";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { Container } from "@/components/ui/Container";
+import { bookingNav, contactNav } from "@/content/company";
 import { IconBadge } from "@/components/ui/Icon";
 import { partners } from "@/content/partners";
 
@@ -52,8 +53,10 @@ export default function PartnersPage() {
       </section>
 
       <CtaBand
-        heading="Attorney, bank, developer or surveyor? Let's build the standard together."
-        actionLabel="Become a partner"
+        heading="Attorney, bank, developer or surveyor?"
+        headingAccent="Let's build the standard together."
+        primary={{ label: "Become a partner", href: contactNav.href }}
+        secondary={bookingNav}
       />
     </>
   );

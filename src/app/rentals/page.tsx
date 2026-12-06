@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { Container } from "@/components/ui/Container";
+import { bookingNav, contactNav } from "@/content/company";
 import { PillarCard } from "@/components/ui/PillarCard";
 import { rentals } from "@/content/rentals";
 
@@ -48,8 +49,11 @@ export default function RentalsPage() {
       </section>
 
       <CtaBand
-        heading="Renting should be fair, documented, and protected for both sides."
-        actionLabel="Ask about rental services"
+        heading="Renting should be fair, documented"
+        headingAccent="and protected."
+        subtitle="Verified landlords and tenants, caution fees held in escrow, and one standard agreement in every state."
+        primary={{ label: "Ask about rental services", href: contactNav.href }}
+        secondary={bookingNav}
       />
     </>
   );

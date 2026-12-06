@@ -64,3 +64,9 @@ A booking *request*: there is no live calendar, so the team confirms the time by
 ```
 
 Dates must be between today (Lagos time) and 90 days ahead; time windows are West Africa Time.
+
+## Before launch
+
+- [ ] Replace the placeholder **phone number** (`contactDetails.phone`) and **social profile URLs** (`socialLinks`) in [`src/content/company.ts`](src/content/company.ts); both are marked `TODO(before launch)`. Delete any social platform Intelle doesn't use.
+- [ ] Set `CONTACT_WEBHOOK_URL` (and optionally `CONSULTATION_WEBHOOK_URL`) so the forms deliver.
+- [ ] Confirm `contactDetails.email` (`hello@intelle.ng`) is a working mailbox.

@@ -4,6 +4,7 @@ import networkMap from "@/assets/images/nigeria-property-network.jpg";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { Container } from "@/components/ui/Container";
+import { bookingNav, contactNav } from "@/content/company";
 import { PillarCard } from "@/components/ui/PillarCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { database, platform } from "@/content/platform";
@@ -69,8 +70,10 @@ export default function PlatformPage() {
       </section>
 
       <CtaBand
-        heading="Partner with us on Nigeria's record of property truth."
-        actionLabel="Ask about database access"
+        heading="Partner with us on Nigeria's"
+        headingAccent="record of property truth."
+        primary={{ label: "Ask about database access", href: contactNav.href }}
+        secondary={bookingNav}
       />
     </>
   );

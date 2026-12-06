@@ -38,6 +38,9 @@
     }
   }
 
+  /* Rotating badge in the closing call-to-action. */
+  --animate-spin-slow: spin 30s linear infinite;
+
   /* Infinite strip: content is rendered twice, so sliding by half loops seamlessly. */
   --animate-marquee: marquee 32s linear infinite;
 

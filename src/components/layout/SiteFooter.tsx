@@ -12,9 +12,6 @@ export function SiteFooter() {
           <p className="mt-6 max-w-sm font-display text-lg leading-relaxed text-paper/90">
             {company.promise}
           </p>
-          <p className="mt-6 text-sm tracking-[0.18em] text-brand uppercase">
-            {company.disciplines.join(" · ")}
-          </p>
         </div>
 
         <nav aria-label="Company">

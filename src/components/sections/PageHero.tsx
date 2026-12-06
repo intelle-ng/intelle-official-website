@@ -4,13 +4,21 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 type Props = {
   title: string;
-  eyebrow: string;
+  eyebrow?: string;
   intro: string;
   image?: StaticImageData;
+  /** CSS object-position for the photo, to keep its subject in frame. */
+  imagePosition?: string;
 };
 
 /** Top-of-page banner for inner pages, echoing the deck's slide headers. */
-export function PageHero({ title, eyebrow, intro, image }: Props) {
+export function PageHero({
+  title,
+  eyebrow,
+  intro,
+  image,
+  imagePosition = "70% center",
+}: Props) {
   return (
     <section className="relative overflow-hidden border-b border-line">
       {image && (
@@ -22,11 +30,12 @@ export function PageHero({ title, eyebrow, intro, image }: Props) {
             priority
             placeholder="blur"
             sizes="100vw"
-            className="object-cover opacity-35"
+            style={{ objectPosition: imagePosition }}
+            className="object-cover opacity-70"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-linear-to-r from-ink via-ink/90 to-ink/40"
+            className="absolute inset-0 bg-linear-to-r from-ink from-25% via-ink/80 via-50% to-ink/10"
           />
         </>
       )}
