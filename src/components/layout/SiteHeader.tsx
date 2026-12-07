@@ -12,7 +12,7 @@ function isActive(pathname: string, href: string): boolean {
 }
 
 const primaryButton =
-  "items-center justify-center rounded-lg bg-brand-strong px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-dark";
+  "items-center justify-center rounded-lg bg-brand-strong px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark";
 
 /**
  * Floating, frosted-glass navigation bar. It is fixed over the page, so page
@@ -41,7 +41,7 @@ export function SiteHeader() {
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`relative inline-flex rounded-lg px-4 py-2 text-[0.95rem] font-bold transition-colors ${active ? "text-white" : "text-paper/75 hover:text-white"}`}
+                      className={`relative inline-flex rounded-lg px-4 py-2 text-[0.95rem] font-medium transition-colors ${active ? "text-white" : "text-paper/75 hover:text-white"}`}
                     >
                       {item.label}
                       <span
