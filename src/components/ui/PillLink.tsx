@@ -2,13 +2,13 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 
-type Variant = "solid" | "outline";
+type Variant = "solid" | "outline" | "dark";
 type Marker = "dot" | "arrow";
 
 type Props = {
   href: string;
   children: ReactNode;
-  /** `solid` is a white pill; `outline` is a see-through pill for photos. */
+  /** `solid` is a white pill and `outline` a see-through one, both for photos; `dark` is for light backgrounds. */
   variant?: Variant;
   /** A small dot before the label, or an arrow after it. */
   marker?: Marker;
@@ -19,14 +19,16 @@ const variantClass: Record<Variant, string> = {
     "bg-white text-ink shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)] hover:bg-cloud",
   outline:
     "border border-white/40 bg-white/5 text-white backdrop-blur-sm hover:border-white hover:bg-white/15",
+  dark: "bg-ink text-white hover:bg-brand-strong",
 };
 
 const dotClass: Record<Variant, string> = {
   solid: "bg-brand",
   outline: "bg-white",
+  dark: "bg-brand",
 };
 
-/** Rounded pill button used over photos (home hero and closing call to action). */
+/** Rounded pill button: over photos (hero, call to action) or on light sections. */
 export function PillLink({
   href,
   children,
