@@ -92,16 +92,6 @@ export const bookingNav: NavItem = {
   href: "/book-consultation",
 };
 
-/** Centre links in the floating header; Partners lives in the header actions instead. */
-export const headerNav: readonly NavItem[] = primaryNav.filter(
-  (item) => item.href !== "/partners",
-);
-
-export const headerActions = {
-  secondary: { label: "Become a partner", href: "/partners" },
-  primary: bookingNav,
-} as const satisfies Record<string, NavItem>;
-
 export const aboutParagraphs: readonly string[] = [
   "We provide trusted support for real estate and property development transactions, helping clients move forward with clarity, confidence, and security. Our services include title investigation support, due diligence facilitation, document custody and verification, escrow and settlement administration, and the secure holding of funds and documents pending agreed conditions in rentals, new development, and home sales.",
   "In development and existing homes, we coordinate conveyancing processes, verify milestones, monitor projects, support off-plan and completed property sales, file completed documentation with the appropriate state and financial agencies, and deliver accepted final documents to all relevant parties.",

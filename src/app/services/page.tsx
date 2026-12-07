@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import developmentSite from "@/assets/images/development-site.jpg";
-import { CtaBand } from "@/components/sections/CtaBand";
+import { CallToAction } from "@/components/cta/CallToAction";
 import { EscrowProcess } from "@/components/sections/EscrowProcess";
 import { PageHero } from "@/components/sections/PageHero";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -19,8 +19,8 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        title="Our services"
-        eyebrow="Three revenue-generating service lines"
+        label="Services"
+        title="Title, escrow and settlement, under one roof."
         intro="From the first title search to the final signed document, we stand between buyers, sellers and developers as a neutral, accountable party."
         image={developmentSite}
       />
@@ -80,7 +80,7 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <CtaBand
+      <CallToAction
         heading="Ready to make your next property transaction"
         headingAccent="verifiable and protected?"
       />

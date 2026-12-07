@@ -5,14 +5,12 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/layout/Logo";
-import { headerActions, headerNav } from "@/content/company";
+import { bookingNav, primaryNav } from "@/content/company";
 
 function isActive(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-const secondaryButton =
-  "items-center justify-center rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-sm font-bold text-paper transition-colors hover:border-white/40 hover:bg-white/10";
 const primaryButton =
   "items-center justify-center rounded-lg bg-brand-strong px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-dark";
 
@@ -27,7 +25,7 @@ export function SiteHeader() {
   const isMenuOpen = openFor === pathname;
 
   return (
-    <header className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4 sm:px-5">
+    <header className="fixed inset-x-0 top-6 z-50 px-3 sm:top-8 sm:px-5">
       <div
         className={`mx-auto max-w-7xl rounded-xl border border-white/10 ${isMenuOpen ? "bg-ink/95" : "bg-ink/65"} shadow-[0_12px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl backdrop-saturate-150 transition-colors`}
       >
@@ -36,7 +34,7 @@ export function SiteHeader() {
 
           <nav aria-label="Main navigation" className="hidden lg:block">
             <ul className="flex items-center gap-1">
-              {headerNav.map((item) => {
+              {primaryNav.map((item) => {
                 const active = isActive(pathname, item.href);
                 return (
                   <li key={item.href}>
@@ -59,16 +57,10 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-2.5">
             <Link
-              href={headerActions.secondary.href}
-              className={`${secondaryButton} hidden xl:inline-flex`}
-            >
-              {headerActions.secondary.label}
-            </Link>
-            <Link
-              href={headerActions.primary.href}
+              href={bookingNav.href}
               className={`${primaryButton} hidden sm:inline-flex`}
             >
-              {headerActions.primary.label}
+              {bookingNav.label}
             </Link>
             <button
               type="button"
@@ -94,7 +86,7 @@ export function SiteHeader() {
             className="border-t border-white/10 px-5 pt-2 pb-5 lg:hidden"
           >
             <ul>
-              {headerNav.map((item) => {
+              {primaryNav.map((item) => {
                 const active = isActive(pathname, item.href);
                 return (
                   <li key={item.href}>
@@ -109,14 +101,12 @@ export function SiteHeader() {
                 );
               })}
             </ul>
-            <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
-              <Link href={headerActions.secondary.href} className={`${secondaryButton} flex py-3`}>
-                {headerActions.secondary.label}
-              </Link>
-              <Link href={headerActions.primary.href} className={`${primaryButton} flex py-3`}>
-                {headerActions.primary.label}
-              </Link>
-            </div>
+            <Link
+              href={bookingNav.href}
+              className={`${primaryButton} mt-5 flex py-3`}
+            >
+              {bookingNav.label}
+            </Link>
           </nav>
         )}
       </div>

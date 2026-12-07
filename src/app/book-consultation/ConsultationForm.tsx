@@ -8,18 +8,25 @@ import {
 import {
   ChoiceGroup,
   Field,
-  FormErrorBanner,
-  FormSuccess,
   HoneypotField,
   SubmitButton,
   inputClass,
   type Choice,
 } from "@/components/forms/FormParts";
+import { TurnstileField } from "@/components/forms/TurnstileField";
+import { withToasts } from "@/components/forms/with-toasts";
+import { TURNSTILE_ACTIONS } from "@/lib/turnstile";
 import {
   CONSULTATION_TOPICS,
   MEETING_FORMATS,
   TIME_WINDOWS,
 } from "@/lib/consultation";
+
+// Success and form-level errors appear as toasts; field errors stay under each field.
+const toastingAction = withToasts(
+  requestConsultation,
+  "Consultation requested",
+);
 
 const initialState: ConsultationFormState = {
   status: "idle",
@@ -31,10 +38,12 @@ const initialState: ConsultationFormState = {
 const formatChoices: readonly Choice[] = Object.entries(MEETING_FORMATS).map(
   ([value, { label, detail }]) => ({ value, label, detail }),
 );
-const timeChoices: readonly Choice[] = Object.entries(TIME_WINDOWS).map(([value, label]) => {
-  const [period, hours] = label.split(" · ");
-  return { value, label: period, detail: `${hours} WAT` };
-});
+const timeChoices: readonly Choice[] = Object.entries(TIME_WINDOWS).map(
+  ([value, label]) => {
+    const [period, hours] = label.split(" · ");
+    return { value, label: period, detail: `${hours} WAT` };
+  },
+);
 
 function StepHeading({ step, title }: { step: number; title: string }) {
   return (
@@ -48,18 +57,20 @@ function StepHeading({ step, title }: { step: number; title: string }) {
 }
 
 export function ConsultationForm() {
-  const [state, formAction, isPending] = useActionState(requestConsultation, initialState);
+  const [state, formAction, isPending] = useActionState(
+    toastingAction,
+    initialState,
+  );
   const { fieldErrors, values } = state;
-
-  if (state.status === "success") {
-    return <FormSuccess title="Consultation requested" message={state.message} />;
-  }
 
   return (
     // Keyed on the echoed values so inputs remount with what the visitor typed after an error.
-    <form key={JSON.stringify(values)} action={formAction} noValidate className="space-y-10">
-      {state.status === "error" && <FormErrorBanner message={state.message} />}
-
+    <form
+      key={JSON.stringify(values)}
+      action={formAction}
+      noValidate
+      className="space-y-10"
+    >
       <section className="space-y-6">
         <StepHeading step={1} title="What would you like to discuss?" />
         <Field name="topic" label="Topic" error={fieldErrors.topic}>
@@ -216,13 +227,19 @@ export function ConsultationForm() {
       </section>
 
       <HoneypotField />
+      <TurnstileField
+        action={TURNSTILE_ACTIONS.consultation}
+        resetSignal={state}
+      />
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
         <SubmitButton
           isPending={isPending}
           label="Request consultation"
           pendingLabel="Sending request…"
         />
-        <p className="text-sm text-ink/60">We&apos;ll email you to confirm the time.</p>
+        <p className="text-sm text-ink/60">
+          We&apos;ll email you to confirm the time.
+        </p>
       </div>
     </form>
   );

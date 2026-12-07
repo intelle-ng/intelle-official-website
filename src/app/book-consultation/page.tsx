@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import titleDeed from "@/assets/images/title-deed-keys.jpg";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { ConsultationForm } from "@/app/book-consultation/ConsultationForm";
@@ -29,17 +30,24 @@ export default function BookConsultationPage() {
   return (
     <>
       <PageHero
-        title="Book a consultation"
-        eyebrow="Speak with a title & escrow specialist"
+        label="Book a consultation"
+        title="Speak with a title & escrow specialist."
         intro="Talk through your purchase, sale, development or tenancy before money or documents change hands, and find out how to keep it verifiable and protected."
+        image={titleDeed}
       />
 
-      <section aria-label="Consultation booking" className="bg-cloud py-20 text-ink sm:py-28">
-        <Container className="grid items-start gap-14 lg:grid-cols-[1fr_1.7fr]">
+      <section
+        aria-label="Consultation booking"
+        className="bg-cloud py-20 text-ink sm:py-28"
+      >
+        <Container className="grid grid-cols-1 items-start gap-14 lg:grid-cols-[1fr_1.7fr]">
           <aside className="space-y-12 lg:sticky lg:top-28">
             <div>
               <h2 className="font-display text-2xl font-bold">How it works</h2>
-              <span aria-hidden="true" className="mt-4 block h-1.5 w-20 bg-brand" />
+              <span
+                aria-hidden="true"
+                className="mt-4 block h-1.5 w-20 bg-brand"
+              />
               <ol className="mt-7 space-y-5">
                 {howItWorks.map((step, index) => (
                   <li key={step} className="flex gap-4">
@@ -56,11 +64,16 @@ export default function BookConsultationPage() {
             </div>
 
             <div>
-              <h2 className="font-display text-2xl font-bold">Helpful to have ready</h2>
+              <h2 className="font-display text-2xl font-bold">
+                Helpful to have ready
+              </h2>
               <ul className="mt-5 space-y-3">
                 {bringAlong.map((item) => (
                   <li key={item} className="flex gap-3 text-ink/80">
-                    <Check aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-brand-dark" />
+                    <Check
+                      aria-hidden="true"
+                      className="mt-0.5 size-5 shrink-0 text-brand-dark"
+                    />
                     {item}
                   </li>
                 ))}

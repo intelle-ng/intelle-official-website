@@ -15,13 +15,23 @@ const iconPaths: Record<SocialPlatform, string> = {
   facebook: siFacebook.path,
 };
 
+type Variant = "solid" | "outline";
+
 type Props = {
   links: readonly SocialLink[];
+  /** `solid` for light backgrounds, `outline` for dark ones. */
+  variant?: Variant;
   className?: string;
 };
 
+const variantClass: Record<Variant, string> = {
+  solid: "bg-ink text-white hover:bg-brand-strong focus-visible:bg-brand-strong",
+  outline:
+    "border border-white/20 text-paper hover:border-brand hover:bg-brand-strong focus-visible:bg-brand-strong",
+};
+
 /** Round brand-icon links that open each profile in a new tab. */
-export function SocialLinks({ links, className = "" }: Props) {
+export function SocialLinks({ links, variant = "solid", className = "" }: Props) {
   return (
     <ul className={`flex flex-wrap gap-3 ${className}`}>
       {links.map((link) => (
@@ -32,7 +42,7 @@ export function SocialLinks({ links, className = "" }: Props) {
             rel="noopener noreferrer"
             aria-label={`${company.shortName} on ${link.label} (opens in a new tab)`}
             title={link.label}
-            className="inline-flex size-11 items-center justify-center rounded-full bg-ink text-white transition-colors hover:bg-brand-strong focus-visible:bg-brand-strong"
+            className={`inline-flex size-11 items-center justify-center rounded-full transition-colors ${variantClass[variant]}`}
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[1.125rem] fill-current">
               <path d={iconPaths[link.platform]} />

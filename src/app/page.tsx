@@ -5,7 +5,7 @@ import networkMap from "@/assets/images/nigeria-property-network.jpg";
 import titleDeed from "@/assets/images/title-deed-keys.jpg";
 import { DisciplinesCarousel } from "@/components/home/DisciplinesCarousel";
 import { HomeHero } from "@/components/home/HomeHero";
-import { CtaBand } from "@/components/sections/CtaBand";
+import { CallToAction } from "@/components/cta/CallToAction";
 import { EscrowProcess } from "@/components/sections/EscrowProcess";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
@@ -173,7 +173,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <CtaBand />
+      <CallToAction />
     </>
   );
 }
