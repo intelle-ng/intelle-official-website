@@ -26,18 +26,6 @@
   --font-sans: var(--font-hanken-grotesk), system-ui, sans-serif;
   --font-display: var(--font-hanken-grotesk), system-ui, sans-serif;
 
-  /* Hero slideshow: each progress bar fills over one slide's duration. */
-  --animate-slide-progress: slide-progress 6s linear forwards;
-
-  @keyframes slide-progress {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
-
   /* Rotating badge in the closing call-to-action. */
   --animate-spin-slow: spin 30s linear infinite;
 
@@ -61,7 +49,7 @@
   html {
     scroll-behavior: smooth;
     /* Keeps anchor targets clear of the fixed floating header. */
-    scroll-padding-top: 6.5rem;
+    scroll-padding-top: 7.5rem;
   }
 
   body {

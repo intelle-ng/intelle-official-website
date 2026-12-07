@@ -65,8 +65,13 @@ A booking *request*: there is no live calendar, so the team confirms the time by
 
 Dates must be between today (Lagos time) and 90 days ahead; time windows are West Africa Time.
 
+### Bot protection (Cloudflare Turnstile)
+
+Both forms include a [Turnstile](https://developers.cloudflare.com/turnstile/) check alongside the hidden honeypot. The server verifies the token with Cloudflare (and that it was issued for that same form) before anything is sent. Set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`; see `.env.example` for Cloudflare's test keys. In production, a missing secret key makes the forms refuse submissions rather than skip the check.
+
 ## Before launch
 
 - [ ] Replace the placeholder **phone number** (`contactDetails.phone`) and **social profile URLs** (`socialLinks`) in [`src/content/company.ts`](src/content/company.ts); both are marked `TODO(before launch)`. Delete any social platform Intelle doesn't use.
 - [ ] Set `CONTACT_WEBHOOK_URL` (and optionally `CONSULTATION_WEBHOOK_URL`) so the forms deliver.
+- [ ] Create a Turnstile widget in Cloudflare for the live domain and set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`.
 - [ ] Confirm `contactDetails.email` (`hello@intelle.ng`) is a working mailbox.

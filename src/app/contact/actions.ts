@@ -1,6 +1,13 @@
 "use server";
 
-import { ENQUIRY_FIELDS, deliverEnquiry, parseEnquiry, type FieldErrors } from "@/lib/enquiry";
+import { TURNSTILE_ACTIONS } from "@/lib/turnstile";
+import { checkTurnstile } from "@/lib/turnstile-server";
+import {
+  ENQUIRY_FIELDS,
+  deliverEnquiry,
+  parseEnquiry,
+  type FieldErrors,
+} from "@/lib/enquiry";
 import { readFields } from "@/lib/form-data";
 
 export type EnquiryFormState = {
@@ -24,12 +31,31 @@ export async function submitEnquiry(
   if (!parsed.ok) {
     // Bots that fill the honeypot get a normal-looking reply and nothing is sent.
     if (parsed.isSpam) {
-      return { status: "success", message: SUCCESS_MESSAGE, fieldErrors: {}, values: {} };
+      return {
+        status: "success",
+        message: SUCCESS_MESSAGE,
+        fieldErrors: {},
+        values: {},
+      };
     }
     return {
       status: "error",
       message: "Please check the highlighted fields and try again.",
       fieldErrors: parsed.fieldErrors,
+      values,
+    };
+  }
+
+  // Only valid submissions are checked, so a visitor fixing typos doesn't burn their token.
+  const turnstileError = await checkTurnstile(
+    formData,
+    TURNSTILE_ACTIONS.contact,
+  );
+  if (turnstileError) {
+    return {
+      status: "error",
+      message: turnstileError,
+      fieldErrors: {},
       values,
     };
   }
@@ -52,5 +78,10 @@ export async function submitEnquiry(
     };
   }
 
-  return { status: "success", message: SUCCESS_MESSAGE, fieldErrors: {}, values: {} };
+  return {
+    status: "success",
+    message: SUCCESS_MESSAGE,
+    fieldErrors: {},
+    values: {},
+  };
 }

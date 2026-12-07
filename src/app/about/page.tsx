@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import skyline from "@/assets/images/hero-lagos-skyline.jpg";
 import titleDeed from "@/assets/images/title-deed-keys.jpg";
-import { CtaBand } from "@/components/sections/CtaBand";
+import { CallToAction } from "@/components/cta/CallToAction";
 import { PageHero } from "@/components/sections/PageHero";
 import { RoadmapTimeline } from "@/components/sections/RoadmapTimeline";
 import { Container } from "@/components/ui/Container";
@@ -25,14 +25,19 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   const [lead, ...rest] = aboutParagraphs;
+  // The hero shows the first sentence; the rest of that paragraph opens the section below.
+  const sentenceEnd = lead.indexOf(". ") + 1;
+  const heroIntro = lead.slice(0, sentenceEnd);
+  const bodyParagraphs = [lead.slice(sentenceEnd).trim(), ...rest];
 
   return (
     <>
       <PageHero
-        title="About Intelle"
-        eyebrow="Trusted support for property transactions"
-        intro={lead}
+        label="About"
+        title="Trusted support for every property transaction."
+        intro={heroIntro}
         image={skyline}
+        imagePosition="70% center"
       />
 
       <section aria-label="What we do" className="bg-cloud py-20 text-ink sm:py-28">
@@ -41,7 +46,7 @@ export default function AboutPage() {
             Clarity, confidence, and security for everyone involved.
           </p>
           <div className="space-y-6 text-lg leading-relaxed text-ink/85">
-            {rest.map((paragraph) => (
+            {bodyParagraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
@@ -120,7 +125,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <CtaBand />
+      <CallToAction />
     </>
   );
 }

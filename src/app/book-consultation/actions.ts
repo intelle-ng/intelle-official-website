@@ -1,5 +1,7 @@
 "use server";
 
+import { TURNSTILE_ACTIONS } from "@/lib/turnstile";
+import { checkTurnstile } from "@/lib/turnstile-server";
 import {
   CONSULTATION_FIELDS,
   deliverConsultation,
@@ -25,12 +27,19 @@ export async function requestConsultation(
   formData: FormData,
 ): Promise<ConsultationFormState> {
   const values = readFields(formData, CONSULTATION_FIELDS);
-  const parsed = parseConsultation(formData, { today: todayInLagos(new Date()) });
+  const parsed = parseConsultation(formData, {
+    today: todayInLagos(new Date()),
+  });
 
   if (!parsed.ok) {
     // Bots that fill the honeypot get a normal-looking reply and nothing is sent.
     if (parsed.isSpam) {
-      return { status: "success", message: SUCCESS_MESSAGE, fieldErrors: {}, values: {} };
+      return {
+        status: "success",
+        message: SUCCESS_MESSAGE,
+        fieldErrors: {},
+        values: {},
+      };
     }
     return {
       status: "error",
@@ -40,9 +49,24 @@ export async function requestConsultation(
     };
   }
 
+  // Only valid submissions are checked, so a visitor fixing typos doesn't burn their token.
+  const turnstileError = await checkTurnstile(
+    formData,
+    TURNSTILE_ACTIONS.consultation,
+  );
+  if (turnstileError) {
+    return {
+      status: "error",
+      message: turnstileError,
+      fieldErrors: {},
+      values,
+    };
+  }
+
   // Bookings can go to their own destination (e.g. a calendar tool); otherwise they share the contact webhook.
   const delivery = await deliverConsultation(parsed.consultation, {
-    webhookUrl: process.env.CONSULTATION_WEBHOOK_URL || process.env.CONTACT_WEBHOOK_URL,
+    webhookUrl:
+      process.env.CONSULTATION_WEBHOOK_URL || process.env.CONTACT_WEBHOOK_URL,
   });
 
   if (!delivery.ok) {
@@ -59,5 +83,10 @@ export async function requestConsultation(
     };
   }
 
-  return { status: "success", message: SUCCESS_MESSAGE, fieldErrors: {}, values: {} };
+  return {
+    status: "success",
+    message: SUCCESS_MESSAGE,
+    fieldErrors: {},
+    values: {},
+  };
 }

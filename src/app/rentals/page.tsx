@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { CtaBand } from "@/components/sections/CtaBand";
+import titleDeed from "@/assets/images/title-deed-keys.jpg";
+import { CallToAction } from "@/components/cta/CallToAction";
 import { PageHero } from "@/components/sections/PageHero";
 import { Container } from "@/components/ui/Container";
 import { bookingNav, contactNav } from "@/content/company";
@@ -22,9 +23,10 @@ export default function RentalsPage() {
   return (
     <>
       <PageHero
-        title="Rentals"
-        eyebrow={rentals.headline}
+        label="Rentals"
+        title="Fair, verified renting for landlords and tenants."
         intro={rentals.intro}
+        image={titleDeed}
       />
 
       <section aria-label="Rental highlights" className="border-b border-line bg-ink-soft">
@@ -48,7 +50,7 @@ export default function RentalsPage() {
         </Container>
       </section>
 
-      <CtaBand
+      <CallToAction
         heading="Renting should be fair, documented"
         headingAccent="and protected."
         subtitle="Verified landlords and tenants, caution fees held in escrow, and one standard agreement in every state."

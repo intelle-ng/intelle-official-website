@@ -4,13 +4,17 @@ import { useActionState } from "react";
 import { submitEnquiry, type EnquiryFormState } from "@/app/contact/actions";
 import {
   Field,
-  FormErrorBanner,
-  FormSuccess,
   HoneypotField,
   SubmitButton,
   inputClass,
 } from "@/components/forms/FormParts";
+import { TurnstileField } from "@/components/forms/TurnstileField";
+import { withToasts } from "@/components/forms/with-toasts";
+import { TURNSTILE_ACTIONS } from "@/lib/turnstile";
 import { ENQUIRY_TOPICS } from "@/lib/enquiry";
+
+// Success and form-level errors appear as toasts; field errors stay under each field.
+const toastingAction = withToasts(submitEnquiry, "Enquiry received");
 
 const initialState: EnquiryFormState = {
   status: "idle",
@@ -20,18 +24,20 @@ const initialState: EnquiryFormState = {
 };
 
 export function EnquiryForm() {
-  const [state, formAction, isPending] = useActionState(submitEnquiry, initialState);
+  const [state, formAction, isPending] = useActionState(
+    toastingAction,
+    initialState,
+  );
   const { fieldErrors, values } = state;
-
-  if (state.status === "success") {
-    return <FormSuccess title="Enquiry received" message={state.message} />;
-  }
 
   return (
     // Keyed on the echoed values so inputs remount with what the visitor typed after an error.
-    <form key={JSON.stringify(values)} action={formAction} noValidate className="space-y-6">
-      {state.status === "error" && <FormErrorBanner message={state.message} />}
-
+    <form
+      key={JSON.stringify(values)}
+      action={formAction}
+      noValidate
+      className="space-y-6"
+    >
       <div className="grid gap-6 sm:grid-cols-2">
         <Field name="name" label="Full name" error={fieldErrors.name}>
           {(describedBy) => (
@@ -66,7 +72,12 @@ export function EnquiryForm() {
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
-        <Field name="phone" label="Phone" hint="Optional" error={fieldErrors.phone}>
+        <Field
+          name="phone"
+          label="Phone"
+          hint="Optional"
+          error={fieldErrors.phone}
+        >
           {(describedBy) => (
             <input
               id="phone"
@@ -105,7 +116,11 @@ export function EnquiryForm() {
         </Field>
       </div>
 
-      <Field name="message" label="Tell us about your transaction" error={fieldErrors.message}>
+      <Field
+        name="message"
+        label="Tell us about your transaction"
+        error={fieldErrors.message}
+      >
         {(describedBy) => (
           <textarea
             id="message"
@@ -122,7 +137,12 @@ export function EnquiryForm() {
       </Field>
 
       <HoneypotField />
-      <SubmitButton isPending={isPending} label="Send enquiry" pendingLabel="Sending…" />
+      <TurnstileField action={TURNSTILE_ACTIONS.contact} resetSignal={state} />
+      <SubmitButton
+        isPending={isPending}
+        label="Send message"
+        pendingLabel="Sending…"
+      />
     </form>
   );
 }

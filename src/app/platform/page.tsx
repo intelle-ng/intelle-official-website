@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import networkMap from "@/assets/images/nigeria-property-network.jpg";
-import { CtaBand } from "@/components/sections/CtaBand";
+import { CallToAction } from "@/components/cta/CallToAction";
 import { PageHero } from "@/components/sections/PageHero";
 import { Container } from "@/components/ui/Container";
 import { bookingNav, contactNav } from "@/content/company";
@@ -19,9 +19,11 @@ export default function PlatformPage() {
   return (
     <>
       <PageHero
-        title="Technology platform"
-        eyebrow={platform.headline}
+        label="Platform"
+        title={`${platform.headline}.`}
         intro="Every service we offer runs on shared, auditable data, so buyers, sellers, developers and partners all see the same record."
+        image={networkMap}
+        imageClassName="hue-rotate-[228deg]"
       />
 
       <section aria-label="Platform systems" className="py-24 sm:py-32">
@@ -69,7 +71,7 @@ export default function PlatformPage() {
         </Container>
       </section>
 
-      <CtaBand
+      <CallToAction
         heading="Partner with us on Nigeria's"
         headingAccent="record of property truth."
         primary={{ label: "Ask about database access", href: contactNav.href }}

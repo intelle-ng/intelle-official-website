@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import handshake from "@/assets/images/partners-handshake.jpg";
-import { CtaBand } from "@/components/sections/CtaBand";
+import { CallToAction } from "@/components/cta/CallToAction";
 import { PageHero } from "@/components/sections/PageHero";
 import { Container } from "@/components/ui/Container";
 import { bookingNav, contactNav } from "@/content/company";
@@ -18,9 +18,11 @@ export default function PartnersPage() {
   return (
     <>
       <PageHero
-        title="Strategic partnerships"
-        eyebrow={partners.headline}
+        label="Partners"
+        title={`${partners.headline}.`}
         intro={partners.intro}
+        image={handshake}
+        imagePosition="center 30%"
       />
 
       <section aria-label="Partner network" className="py-24 sm:py-32">
@@ -52,7 +54,7 @@ export default function PartnersPage() {
         </Container>
       </section>
 
-      <CtaBand
+      <CallToAction
         heading="Attorney, bank, developer or surveyor?"
         headingAccent="Let's build the standard together."
         primary={{ label: "Become a partner", href: contactNav.href }}
