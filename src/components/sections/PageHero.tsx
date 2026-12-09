@@ -50,7 +50,7 @@ export function PageHero({
         />
 
         <div className="px-6 pt-32 pb-10 [text-shadow:0_2px_18px_rgba(0,0,0,0.4)] sm:px-10 sm:pb-14 lg:px-16 lg:pr-56 lg:pb-16">
-          <p className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/10 py-1.5 pr-5 pl-1.5 text-xs font-bold tracking-[0.2em] text-white uppercase backdrop-blur-sm sm:text-sm">
+          <p className="animate-slide-up motion-reduce:animate-none inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/10 py-1.5 pr-5 pl-1.5 text-xs font-bold tracking-[0.2em] text-white uppercase backdrop-blur-sm sm:text-sm">
             <span className="inline-flex size-7 items-center justify-center rounded-full bg-brand-strong">
               <ShieldCheck
                 aria-hidden="true"
@@ -63,12 +63,12 @@ export function PageHero({
 
           <h1
             id="page-heading"
-            className="mt-7 max-w-4xl font-display text-[2.6rem] leading-[1.04] font-light tracking-tight text-white sm:text-6xl lg:text-[5rem]"
+            className="animate-slide-up [animation-delay:150ms] motion-reduce:animate-none mt-7 max-w-4xl font-display text-[2.6rem] leading-[1.04] font-light tracking-tight text-white sm:text-6xl lg:text-[5rem]"
           >
             {title}
           </h1>
 
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper/90 sm:text-xl">
+          <p className="animate-slide-up [animation-delay:300ms] motion-reduce:animate-none mt-6 max-w-2xl text-lg leading-relaxed text-paper/90 sm:text-xl">
             {intro}
           </p>
         </div>
