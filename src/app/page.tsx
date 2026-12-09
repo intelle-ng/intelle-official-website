@@ -34,7 +34,7 @@ export default function HomePage() {
               eyebrow="What we do"
             />
             <ButtonLink href="/services" variant="ghost">
-              All services &amp; fees
+              All services
             </ButtonLink>
           </div>
           <div className="mt-14 grid gap-6 lg:grid-cols-3">

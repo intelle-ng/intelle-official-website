@@ -33,7 +33,7 @@ export function HomeHero() {
         />
 
         <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-5 pt-26 pb-8 text-center [text-shadow:0_2px_18px_rgba(0,0,0,0.45)] short:max-sm:pt-22 short:max-sm:pb-5 sm:px-8 sm:pt-32 sm:pb-6 short:lg:pt-26 short:lg:pb-4">
-          <p className="inline-flex short:max-sm:hidden items-center gap-2.5 rounded-full border border-white/25 bg-white/10 py-1.5 pr-5 pl-1.5 text-[0.7rem] font-bold tracking-[0.2em] text-white uppercase backdrop-blur-sm sm:text-sm">
+          <p className="animate-slide-up motion-reduce:animate-none inline-flex short:max-sm:hidden items-center gap-2.5 rounded-full border border-white/25 bg-white/10 py-1.5 pr-5 pl-1.5 text-[0.7rem] font-bold tracking-[0.2em] text-white uppercase backdrop-blur-sm sm:text-sm">
             <span className="inline-flex size-7 items-center justify-center rounded-full bg-brand-strong">
               <ShieldCheck
                 aria-hidden="true"
@@ -46,19 +46,19 @@ export function HomeHero() {
 
           <h1
             id="hero-heading"
-            className="mt-7 font-display text-[2.6rem] leading-[1.02] font-medium tracking-tight text-white short:max-sm:mt-0 short:max-sm:text-[2.2rem] sm:text-7xl lg:text-[5.75rem] short:lg:mt-5 short:lg:text-[4.75rem]"
+            className="animate-slide-up [animation-delay:150ms] motion-reduce:animate-none mt-7 font-display text-[2.6rem] leading-[1.02] font-medium tracking-tight text-white short:max-sm:mt-0 short:max-sm:text-[2.2rem] sm:text-7xl lg:text-[5.75rem] short:lg:mt-5 short:lg:text-[4.75rem]"
           >
             Property you can trust.
             <span className="block text-brand">Close with confidence.</span>
           </h1>
 
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-paper/90 short:max-sm:mt-4 sm:mt-8 sm:text-xl short:lg:mt-5">
+          <p className="animate-slide-up [animation-delay:300ms] motion-reduce:animate-none mt-6 max-w-2xl text-base leading-relaxed text-paper/90 short:max-sm:mt-4 sm:mt-8 sm:text-xl short:lg:mt-5">
             Title &amp; escrow for Nigerian property. We verify title, hold
             funds in escrow and settle transactions for buyers, sellers,
             developers and landlords.
           </p>
 
-          <div className="mt-8 flex flex-col items-center gap-3 short:max-sm:mt-5 sm:mt-10 sm:flex-row sm:gap-4 short:lg:mt-7">
+          <div className="animate-slide-up [animation-delay:450ms] motion-reduce:animate-none mt-8 flex flex-col items-center gap-3 short:max-sm:mt-5 sm:mt-10 sm:flex-row sm:gap-4 short:lg:mt-7">
             <PillLink href={bookingNav.href}>{bookingNav.label}</PillLink>
             <PillLink href="/services" variant="outline">
               Explore our services
@@ -67,7 +67,7 @@ export function HomeHero() {
         </div>
 
         {/* Bottom row (tablet and up): launch card and scroll cue; the badge floats bottom-right. */}
-        <div className="relative hidden items-end sm:flex sm:justify-between sm:px-8 sm:pb-8 lg:px-10 lg:pb-10 short:lg:pb-6">
+        <div className="animate-slide-up [animation-delay:600ms] motion-reduce:animate-none relative hidden items-end sm:flex sm:justify-between sm:px-8 sm:pb-8 lg:px-10 lg:pb-10 short:lg:pb-6">
           <div className="flex items-center gap-4 rounded-2xl border border-white/20 bg-white/10 p-2.5 pr-6 backdrop-blur-md sm:flex">
             <Image
               src={titleDeed}

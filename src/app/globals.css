@@ -20,11 +20,26 @@
   /* Light surfaces and text */
   --color-paper: #fefefd; /* Intelle White: text on dark */
   --color-cloud: #f1f1ef; /* light section background */
+  --color-mist: #f6f6f6; /* light cards on the services page */
   --color-muted: #a3a3a3; /* secondary text on dark (8.3:1) */
 
   /* Hanken Grotesk for everything; display is kept separate so headings can diverge later. */
   --font-sans: var(--font-hanken-grotesk), system-ui, sans-serif;
   --font-display: var(--font-hanken-grotesk), system-ui, sans-serif;
+
+  /* Hero content slides up into place on page load (stagger with delay-*). */
+  --animate-slide-up: slide-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(1.75rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 
   /* Rotating badge in the closing call-to-action. */
   --animate-spin-slow: spin 30s linear infinite;
@@ -70,6 +85,31 @@
   :focus-visible {
     outline: 2px solid var(--color-brand);
     outline-offset: 3px;
+  }
+}
+
+/*
+ * Service cards fade and rise into place as they scroll into view. Uses
+ * scroll-driven animation where supported; elsewhere they simply appear.
+ */
+@keyframes service-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(3rem) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .service-reveal {
+      animation: service-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
   }
 }
 
