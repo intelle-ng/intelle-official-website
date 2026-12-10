@@ -2,12 +2,8 @@
 
 import { TURNSTILE_ACTIONS } from "@/lib/turnstile";
 import { checkTurnstile } from "@/lib/turnstile-server";
-import {
-  ENQUIRY_FIELDS,
-  deliverEnquiry,
-  parseEnquiry,
-  type FieldErrors,
-} from "@/lib/enquiry";
+import { ENQUIRY_FIELDS, parseEnquiry, type FieldErrors } from "@/lib/enquiry";
+import { deliverEnquiry, formDeliveryOptions } from "@/lib/form-delivery";
 import { readFields } from "@/lib/form-data";
 
 export type EnquiryFormState = {
@@ -60,9 +56,10 @@ export async function submitEnquiry(
     };
   }
 
-  const delivery = await deliverEnquiry(parsed.enquiry, {
-    webhookUrl: process.env.CONTACT_WEBHOOK_URL,
-  });
+  const delivery = await deliverEnquiry(
+    parsed.enquiry,
+    formDeliveryOptions(process.env.CONTACT_WEBHOOK_URL),
+  );
 
   if (!delivery.ok) {
     console.error(

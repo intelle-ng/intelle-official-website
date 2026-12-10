@@ -6,7 +6,7 @@ The marketing website for **Intelle Title & Escrow**: title verification, escrow
 
 ```bash
 npm install
-cp .env.example .env.local   # then set CONTACT_WEBHOOK_URL
+cp .env.example .env.local   # then set RESEND_API_KEY
 npm run dev                  # http://localhost:3000
 ```
 
@@ -43,27 +43,33 @@ Brand colours and fonts are defined once in [`src/app/globals.css`](src/app/glob
 
 ## Forms
 
-Both forms validate input with Zod on the server, reject bots via a hidden honeypot field, and forward valid submissions as JSON to a webhook. Shared validation lives in [`src/lib/`](src/lib) (tested with `npm test`).
+Both forms validate input with Zod on the server, reject bots via a hidden honeypot field and Cloudflare Turnstile, then **email the submission to hello@intelle.ng and support@intelle.ng** through [Resend](https://resend.com). The email is plain text, and its reply-to is the visitor's address, so the team can answer with a normal "Reply". Shared logic lives in [`src/lib/`](src/lib) (tested with `npm test`); the recipient list is `formRecipients` in [`src/content/company.ts`](src/content/company.ts).
 
-### Contact form (`/contact`)
+### Setting up Resend
 
-The form posts to a server action ([`src/app/contact/actions.ts`](src/app/contact/actions.ts)) that validates input with Zod, rejects bots via a hidden honeypot field, and forwards valid enquiries as JSON to `CONTACT_WEBHOOK_URL`:
+1. Create a Resend account and add the domain **intelle.ng**, then add the DNS records Resend shows you (SPF and DKIM) at your DNS host and wait for it to verify.
+2. Create an API key with sending access and set it as `RESEND_API_KEY` on the server.
+3. Optionally set `FORM_EMAIL_FROM` (default `Intelle Website <no-reply@intelle.ng>`); its domain must be the one you verified.
+
+**If neither Resend nor a webhook is configured, visitors see a "couldn't send" message**, so set this up before going live.
+
+### Webhook fallback
+
+Without `RESEND_API_KEY`, submissions are posted as JSON to a webhook instead (Zapier, Make, Formspree, your own API…). Contact enquiries go to `CONTACT_WEBHOOK_URL`:
 
 ```json
 { "name": "…", "email": "…", "phone": "…", "topic": "escrow", "message": "…" }
 ```
 
-Any webhook works (Zapier, Make, Formspree, a Slack workflow, or your own API). **If `CONTACT_WEBHOOK_URL` is not set, visitors see a "couldn't send" message**, so set it before going live.
-
-### Consultation booking (`/book-consultation`)
-
-A booking *request*: there is no live calendar, so the team confirms the time by email. Requests go to `CONSULTATION_WEBHOOK_URL`, or to `CONTACT_WEBHOOK_URL` if that is not set, tagged with `"type": "consultation"`:
+Consultation bookings go to `CONSULTATION_WEBHOOK_URL`, or to `CONTACT_WEBHOOK_URL` if that is not set, tagged with `"type": "consultation"`:
 
 ```json
 { "type": "consultation", "name": "…", "email": "…", "phone": "…", "topic": "offPlan", "format": "video", "date": "2026-12-15", "timeWindow": "morning", "location": "…", "notes": "…" }
 ```
 
-Dates must be between today (Lagos time) and 90 days ahead; time windows are West Africa Time.
+### Consultation booking (`/book-consultation`)
+
+A booking *request*: there is no live calendar, so the team confirms the time by email. Dates must be between today (Lagos time) and 90 days ahead; time windows are West Africa Time.
 
 ### Bot protection (Cloudflare Turnstile)
 
@@ -72,6 +78,6 @@ Both forms include a [Turnstile](https://developers.cloudflare.com/turnstile/) c
 ## Before launch
 
 - [ ] Replace the placeholder **phone number** (`contactDetails.phone`) and **social profile URLs** (`socialLinks`) in [`src/content/company.ts`](src/content/company.ts); both are marked `TODO(before launch)`. Delete any social platform Intelle doesn't use.
-- [ ] Set `CONTACT_WEBHOOK_URL` (and optionally `CONSULTATION_WEBHOOK_URL`) so the forms deliver.
+- [ ] Verify **intelle.ng** in Resend and set `RESEND_API_KEY` so form submissions reach hello@intelle.ng and support@intelle.ng. Send a test enquiry and booking after deploying.
 - [ ] Create a Turnstile widget in Cloudflare for the live domain and set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`.
-- [ ] Confirm `contactDetails.email` (`hello@intelle.ng`) is a working mailbox.
+- [ ] Confirm **hello@intelle.ng** and **support@intelle.ng** are working mailboxes.

@@ -72,10 +72,28 @@ export interface SocialLink {
 // TODO(before launch): replace each placeholder URL with Intelle's real profile,
 // e.g. "https://www.instagram.com/<handle>", and delete any platform you don't use.
 export const socialLinks: readonly SocialLink[] = [
-  { platform: "instagram", label: "Instagram", href: "https://www.instagram.com/" },
-  { platform: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/" },
+  {
+    platform: "instagram",
+    label: "Instagram",
+    href: "https://www.instagram.com/",
+  },
+  {
+    platform: "linkedin",
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/",
+  },
   { platform: "x", label: "X", href: "https://x.com/" },
-  { platform: "facebook", label: "Facebook", href: "https://www.facebook.com/" },
+  {
+    platform: "facebook",
+    label: "Facebook",
+    href: "https://www.facebook.com/",
+  },
+];
+
+/** Team inboxes that receive every contact-form enquiry and consultation booking. */
+export const formRecipients: readonly string[] = [
+  "hello@intelle.ng",
+  "support@intelle.ng",
 ];
 
 /** Digits-only `tel:` link for a display phone number, keeping a leading "+". */

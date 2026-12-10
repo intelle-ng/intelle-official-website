@@ -9,7 +9,10 @@ export const nameSchema = z
   .min(2, "Please enter your full name.")
   .max(100, "Please shorten your name to 100 characters.");
 
-export const emailSchema = z.string().trim().email("Please enter a valid email address.");
+export const emailSchema = z
+  .string()
+  .trim()
+  .email("Please enter a valid email address.");
 
 export const phoneSchema = z
   .string()
@@ -21,7 +24,12 @@ export const optionalPhoneSchema = z
   .string()
   .trim()
   .transform((value) => blankToUndefined(value))
-  .pipe(z.string().regex(PHONE_PATTERN, "Please enter a valid phone number.").optional());
+  .pipe(
+    z
+      .string()
+      .regex(PHONE_PATTERN, "Please enter a valid phone number.")
+      .optional(),
+  );
 
 /** Name of the hidden field bots tend to fill in; real visitors never see it. */
 export const HONEYPOT_FIELD = "website";
@@ -41,10 +49,9 @@ export function readFields<K extends string>(
   formData: FormData,
   keys: readonly K[],
 ): Record<K, string> {
-  return Object.fromEntries(keys.map((key) => [key, readText(formData, key)])) as Record<
-    K,
-    string
-  >;
+  return Object.fromEntries(
+    keys.map((key) => [key, readText(formData, key)]),
+  ) as Record<K, string>;
 }
 
 /** Collapses Zod issues into one message per field (the first one reported). */

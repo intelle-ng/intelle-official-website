@@ -94,7 +94,8 @@ export const privacyPolicy: LegalDocument = {
           list: [
             "Our website hosting provider, which serves the site and keeps standard server logs.",
             "Cloudflare, whose Turnstile service checks that form submissions come from a person rather than a bot. Cloudflare processes your IP address and browser information for this check.",
-            "The secure systems our team uses to receive and manage enquiries and bookings.",
+            "Resend, the email service that delivers your form submissions to our team's inboxes.",
+            "The secure systems our team uses to manage enquiries and bookings.",
           ],
         },
         "If you go ahead with a transaction, we may share relevant details with the partners involved in it, such as attorneys, partner banks, surveyors and engineers, under a separate agreement with you. We may also disclose information where the law requires it.",
