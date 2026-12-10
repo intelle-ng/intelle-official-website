@@ -39,20 +39,7 @@ const icons = {
 
 export type IconName = keyof typeof icons;
 
-type Props = {
-  name: IconName;
-  className?: string;
-};
-
-/** Brand icon in the deck's style: a red line icon inside a pale disc. */
-export function IconBadge({ name, className = "" }: Props) {
-  const Glyph = icons[name];
-  return (
-    <span
-      aria-hidden="true"
-      className={`inline-flex size-14 shrink-0 items-center justify-center rounded-full border border-brand bg-cloud text-brand ${className}`}
-    >
-      <Glyph className="size-6" strokeWidth={1.6} />
-    </span>
-  );
+/** The line icon for a name, for components that frame icons their own way. */
+export function iconFor(name: IconName): LucideIcon {
+  return icons[name];
 }

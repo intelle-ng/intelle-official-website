@@ -11,22 +11,11 @@ import {
   type NavItem,
 } from "@/content/company";
 import { policiesNav } from "@/content/legal";
-import { serviceLines } from "@/content/services";
 
 type FooterColumn = { title: string; links: readonly NavItem[] };
 
 const columns: readonly FooterColumn[] = [
   { title: "Explore", links: primaryNav },
-  {
-    title: "Services",
-    links: [
-      ...serviceLines.map((line) => ({
-        label: line.title,
-        href: `/services#${line.id}`,
-      })),
-      { label: "Rental Services", href: "/rentals" },
-    ],
-  },
   { title: "Get in touch", links: [bookingNav, contactNav] },
   { title: "Policies", links: policiesNav },
 ];
@@ -54,7 +43,7 @@ export function SiteFooter() {
             </div>
 
             {/* Link columns: compact and pushed to the right on large screens. */}
-            <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 lg:flex lg:gap-x-14">
+            <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:flex lg:gap-x-14">
               {columns.map((column) => (
                 <nav key={column.title} aria-label={column.title}>
                   <h2 className="text-xs font-bold tracking-[0.2em] text-brand uppercase">
