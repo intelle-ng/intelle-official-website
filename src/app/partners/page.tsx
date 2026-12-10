@@ -4,7 +4,7 @@ import { Check, ShieldCheck } from "lucide-react";
 import consultHero from "@/assets/images/consult-hero.jpg";
 import databaseImage from "@/assets/images/database.jpg";
 import escrowImage from "@/assets/images/escrow.jpg";
-import handshake from "@/assets/images/partners-handshake.jpg";
+import partnersHero from "@/assets/images/partners-hero.jpg";
 import rentalHero from "@/assets/images/rental-hero.jpg";
 import transactionTeam from "@/assets/images/trans.jpg";
 import { CallToAction } from "@/components/cta/CallToAction";
@@ -52,8 +52,8 @@ export default function PartnersPage() {
         label="Partners"
         title={`${partners.headline}.`}
         intro={partners.intro}
-        image={handshake}
-        imagePosition="center 30%"
+        image={partnersHero}
+        imagePosition="35% 25%"
       />
 
       {/* Why partner with us */}
