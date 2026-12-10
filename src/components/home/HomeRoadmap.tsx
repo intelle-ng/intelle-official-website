@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ContourLines } from "@/components/ui/ContourLines";
 import { roadmap } from "@/content/company";
@@ -51,17 +50,6 @@ export function HomeRoadmap() {
               </li>
             ))}
           </ol>
-
-          <Link
-            href="/about#roadmap"
-            className="group mt-14 inline-flex items-center gap-2 border-b border-white/25 pb-1.5 font-medium transition-colors hover:border-white"
-          >
-            Read the full roadmap
-            <ArrowRight
-              aria-hidden="true"
-              className="size-4 transition-transform group-hover:translate-x-1"
-            />
-          </Link>
         </Container>
       </div>
     </section>

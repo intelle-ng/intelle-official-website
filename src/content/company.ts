@@ -117,6 +117,35 @@ export const aboutParagraphs: readonly string[] = [
   "Through practical expertise, diligent administration, and technology-enabled solutions, we are committed to making property transactions more transparent, efficient, and dependable for everyone involved.",
 ];
 
+export interface ApproachStep {
+  title: string;
+  detail: string;
+}
+
+/** How every transaction moves, summarised from the about text above. */
+export const approach: readonly ApproachStep[] = [
+  {
+    title: "Verify",
+    detail:
+      "We investigate title and carry out due diligence before money moves.",
+  },
+  {
+    title: "Protect",
+    detail:
+      "We hold funds and documents as a neutral party until agreed conditions are met.",
+  },
+  {
+    title: "Settle",
+    detail:
+      "We coordinate the close, so every party is paid and every document delivered.",
+  },
+  {
+    title: "Record",
+    detail:
+      "We file completed documents with the right agencies and keep the record of ownership.",
+  },
+];
+
 export const vision: readonly string[] = [
   "Nigeria's leading Title & Escrow company",
   "The national standard for property transactions",
