@@ -40,7 +40,7 @@ export function PillLink({
   return (
     <Link
       href={href}
-      className={`group inline-flex items-center justify-center gap-3 rounded-full px-7 py-4 text-base font-bold transition-colors duration-200 active:translate-y-px ${variantClass[variant]}`}
+      className={`group inline-flex shrink-0 items-center justify-center gap-3 rounded-full whitespace-nowrap px-7 py-4 text-base font-bold transition-colors duration-200 active:translate-y-px ${variantClass[variant]}`}
     >
       {marker === "dot" && (
         <span
