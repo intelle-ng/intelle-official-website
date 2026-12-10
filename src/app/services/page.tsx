@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Check, ShieldCheck } from "lucide-react";
+import { Check } from "lucide-react";
 import transactionTeam from "@/assets/images/trans.jpg";
 import escrowImage from "@/assets/images/escrow.jpg";
 import servicesHero from "@/assets/images/services-hero.jpg";
@@ -14,6 +14,7 @@ import {
 } from "@/components/services/ServiceStack";
 import { Container } from "@/components/ui/Container";
 import { PillLink } from "@/components/ui/PillLink";
+import { SectionPill } from "@/components/ui/SectionPill";
 import { bookingNav, contactNav } from "@/content/company";
 import {
   escrowProcess,
@@ -49,22 +50,6 @@ const serviceCards: readonly ServiceCard[] = serviceLines.map((line) => ({
   ...line,
   ...cardExtras[line.id],
 }));
-
-/** Small pill label above section headlines. */
-function SectionPill({ children }: { children: string }) {
-  return (
-    <p className="inline-flex items-center gap-2.5 rounded-full border border-ink/10 bg-white py-1.5 pr-5 pl-1.5 text-xs font-bold tracking-[0.2em] uppercase sm:text-sm">
-      <span className="inline-flex size-7 items-center justify-center rounded-full bg-brand-strong text-white">
-        <ShieldCheck
-          aria-hidden="true"
-          className="size-3.5"
-          strokeWidth={2.2}
-        />
-      </span>
-      {children}
-    </p>
-  );
-}
 
 export default function ServicesPage() {
   return (
