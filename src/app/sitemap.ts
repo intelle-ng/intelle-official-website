@@ -10,6 +10,8 @@ const routes = [
   "/partners",
   "/book-consultation",
   "/contact",
+  "/terms",
+  "/privacy",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
