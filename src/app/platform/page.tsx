@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import networkMap from "@/assets/images/nigeria-property-network.jpg";
+import databaseImage from "@/assets/images/database.jpg";
+import managementImage from "@/assets/images/management.jpg";
+import portalImage from "@/assets/images/portal.jpg";
+import platformHero from "@/assets/images/platform-hero.jpg";
 import { CallToAction } from "@/components/cta/CallToAction";
+import { DatabaseCards } from "@/components/platform/DatabaseCards";
+import {
+  SystemCards,
+  type SystemCard,
+} from "@/components/platform/SystemCards";
 import { PageHero } from "@/components/sections/PageHero";
 import { Container } from "@/components/ui/Container";
+import { PillLink } from "@/components/ui/PillLink";
+import { SectionPill } from "@/components/ui/SectionPill";
 import { bookingNav, contactNav } from "@/content/company";
-import { PillarCard } from "@/components/ui/PillarCard";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { database, platform } from "@/content/platform";
 
 export const metadata: Metadata = {
@@ -15,6 +22,23 @@ export const metadata: Metadata = {
     "The Intelle property database, escrow management system and client portal: three systems running on one auditable record of truth.",
 };
 
+const systemImages = [
+  { image: databaseImage },
+  { image: managementImage },
+  { image: portalImage },
+] as const;
+
+const systems: readonly SystemCard[] = platform.systems.map(
+  (system, index) => ({
+    ...system,
+    ...systemImages[index % systemImages.length],
+    href: contactNav.href,
+  }),
+);
+
+const headingClass =
+  "font-display text-4xl leading-[1.05] font-light tracking-tight sm:text-5xl lg:text-6xl";
+
 export default function PlatformPage() {
   return (
     <>
@@ -22,53 +46,59 @@ export default function PlatformPage() {
         label="Platform"
         title={`${platform.headline}.`}
         intro="Every service we offer runs on shared, auditable data, so buyers, sellers, developers and partners all see the same record."
-        image={networkMap}
-        imageClassName="hue-rotate-[228deg]"
+        image={platformHero}
+        imagePosition="35% 40%"
       />
 
-      <section aria-label="Platform systems" className="py-24 sm:py-32">
+      {/* The three systems */}
+      <section
+        aria-labelledby="systems-heading"
+        className="bg-paper py-20 text-ink sm:py-28"
+      >
         <Container>
-          <div className="grid gap-6 lg:grid-cols-3">
-            {platform.systems.map((system) => (
-              <PillarCard key={system.title} {...system} />
-            ))}
+          <SectionPill>Our systems</SectionPill>
+          <div className="mt-7 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+            <h2 id="systems-heading" className={headingClass}>
+              Three systems.{" "}
+              <span className="text-brand-dark">One record of truth.</span>
+            </h2>
+            <p className="max-w-md text-lg leading-relaxed text-ink/70">
+              {platform.closing}
+            </p>
           </div>
-          <p className="mt-10 font-display text-xl text-brand italic">{platform.closing}</p>
+          <div className="mt-12 sm:mt-16">
+            <SystemCards systems={systems} />
+          </div>
         </Container>
       </section>
 
+      {/* The database */}
       <section
         aria-labelledby="database-heading"
-        className="border-t border-line bg-ink-soft py-24 sm:py-32"
+        className="bg-paper px-3 pb-3 text-ink sm:px-4 sm:pb-4"
       >
-        <Container className="grid items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
-          <div>
-            <SectionHeading
-              id="database-heading"
-              title="A centralized property database"
-              eyebrow={database.headline}
-              intro="Each verified transaction adds to a national record of ownership, so every new search starts from more trusted information than the last."
-            />
-            <dl className="mt-10 grid gap-6 sm:grid-cols-2">
-              {database.features.map((feature) => (
-                <div key={feature.title} className="border-l-[6px] border-brand pl-6">
-                  <dt className="font-display text-xl font-bold text-brand">{feature.title}</dt>
-                  <dd className="mt-1 text-paper/85">{feature.detail}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <figure>
-            <Image
-              src={networkMap}
-              alt="Map of Nigeria drawn as a glowing network of connected property records"
-              placeholder="blur"
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              className="w-full object-cover hue-rotate-[228deg]"
-            />
-            <span aria-hidden="true" className="mt-3 block h-3 w-full bg-brand" />
-          </figure>
-        </Container>
+        <div className="rounded-[1.75rem] bg-mist py-16 sm:rounded-[2.25rem] sm:py-24">
+          <Container>
+            <SectionPill>{database.headline}</SectionPill>
+            <div className="mt-7 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+              <h2 id="database-heading" className={headingClass}>
+                A record that grows{" "}
+                <span className="text-brand-dark">with every deal.</span>
+              </h2>
+              <PillLink href={contactNav.href} variant="light">
+                Ask about database access
+              </PillLink>
+            </div>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">
+              Each verified transaction adds to a national record of ownership,
+              so every new search starts from more trusted information than the
+              last.
+            </p>
+            <div className="mt-12 sm:mt-16">
+              <DatabaseCards features={database.features} />
+            </div>
+          </Container>
+        </div>
       </section>
 
       <CallToAction

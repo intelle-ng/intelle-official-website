@@ -1,8 +1,16 @@
-import type { Pillar } from "@/content/company";
-
 export interface DatabaseFeature {
   title: string;
   detail: string;
+}
+
+export interface PlatformSystem {
+  /** Short tag shown in the card's corner pill. */
+  tag: string;
+  /** Small uppercase line above the title. */
+  eyebrow: string;
+  title: string;
+  summary: string;
+  points: readonly string[];
 }
 
 export const platform = {
@@ -11,8 +19,11 @@ export const platform = {
     "Every service line runs on shared, auditable data — one platform, one record of truth.",
   systems: [
     {
+      tag: "Database",
+      eyebrow: "Ownership & search",
       title: "Property Database",
-      icon: "database",
+      summary:
+        "Verified ownership history and transaction records, searchable within each state's access permissions.",
       points: [
         "Ownership history",
         "Transaction records",
@@ -21,8 +32,11 @@ export const platform = {
       ],
     },
     {
+      tag: "Escrow",
+      eyebrow: "Funds & milestones",
       title: "Escrow Management",
-      icon: "shield",
+      summary:
+        "Every naira tracked from deposit to release, with milestone approvals and authorised releases on record.",
       points: [
         "Fund tracking",
         "Milestone approvals",
@@ -31,8 +45,11 @@ export const platform = {
       ],
     },
     {
+      tag: "Portal",
+      eyebrow: "Clients & partners",
       title: "Client Portal",
-      icon: "monitor",
+      summary:
+        "One place for clients to follow their transaction, open documents and check escrow balances.",
       points: [
         "Transaction status",
         "Document access",
@@ -40,7 +57,7 @@ export const platform = {
         "Verification reports",
       ],
     },
-  ] satisfies readonly Pillar[],
+  ] satisfies readonly PlatformSystem[],
 };
 
 export const database = {
