@@ -1,22 +1,23 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import type { PartnerType } from "@/content/partners";
-
-export type PartnerCard = PartnerType & {
+export type TextImageCard = {
   /** Short tag beside the dot, e.g. "Legal". */
   tag: string;
+  title: string;
+  /** One-line promise shown under the title, in red. */
+  tagline: string;
+  body: string;
   image: StaticImageData;
   imagePosition?: string;
   href: string;
+  linkLabel: string;
+  /** Extra words for screen readers so each card's link is distinct. */
+  linkContext: string;
 };
 
 /** Text-and-photo cards, two per row on large screens; each turns dark on hover. */
-export function PartnerNetworkCards({
-  cards,
-}: {
-  cards: readonly PartnerCard[];
-}) {
+export function TextImageCards({ cards }: { cards: readonly TextImageCard[] }) {
   return (
     <ul className="grid gap-5 lg:grid-cols-2">
       {cards.map((card) => (
@@ -39,14 +40,14 @@ export function PartnerNetworkCards({
               {card.tagline}
             </p>
             <p className="mt-4 leading-relaxed text-ink/65 transition-colors duration-300 group-hover:text-paper/70">
-              {card.roles.join(" · ")}
+              {card.body}
             </p>
             <Link
               href={card.href}
               className="mt-8 inline-flex w-fit items-center gap-2 border-b border-ink/20 pb-1.5 font-medium text-ink transition-colors duration-300 group-hover:border-white/30 group-hover:text-white after:absolute after:inset-0 after:content-[''] sm:mt-auto"
             >
-              Partner with us
-              <span className="sr-only"> as one of our {card.title}</span>
+              {card.linkLabel}
+              <span className="sr-only"> {card.linkContext}</span>
               <ArrowUpRight aria-hidden="true" className="size-4" />
             </Link>
           </div>

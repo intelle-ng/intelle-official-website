@@ -29,7 +29,10 @@ const row = Array.from({ length: REPEATS_PER_COPY }, () => disciplines).flat();
  */
 export function DisciplinesCarousel() {
   return (
-    <section aria-labelledby="disciplines-heading" className="bg-cloud text-ink">
+    <section
+      aria-labelledby="disciplines-heading"
+      className="bg-cloud text-ink"
+    >
       <Container className="flex flex-col gap-3 py-6 short:max-sm:gap-2 short:max-sm:py-4 lg:flex-row lg:items-center lg:gap-14 lg:py-8">
         <h2
           id="disciplines-heading"
@@ -54,7 +57,11 @@ export function DisciplinesCarousel() {
                     aria-hidden={index >= disciplines.length || undefined}
                     className="flex items-center gap-2.5 font-display text-xl font-bold whitespace-nowrap text-ink/45 transition-colors hover:text-brand-dark"
                   >
-                    <item.Icon aria-hidden="true" className="size-6" strokeWidth={1.8} />
+                    <item.Icon
+                      aria-hidden="true"
+                      className="size-6"
+                      strokeWidth={1.8}
+                    />
                     {item.label}
                   </li>
                 ))}

@@ -8,15 +8,15 @@ import partnersHero from "@/assets/images/partners-hero.jpg";
 import rentalHero from "@/assets/images/rental-hero.jpg";
 import transactionTeam from "@/assets/images/trans.jpg";
 import { CallToAction } from "@/components/cta/CallToAction";
-import {
-  PartnerNetworkCards,
-  type PartnerCard,
-} from "@/components/partners/PartnerNetworkCards";
 import { PageHero } from "@/components/sections/PageHero";
 import { Container } from "@/components/ui/Container";
 import { ContourLines } from "@/components/ui/ContourLines";
 import { PillLink } from "@/components/ui/PillLink";
 import { SectionPill } from "@/components/ui/SectionPill";
+import {
+  TextImageCards,
+  type TextImageCard,
+} from "@/components/ui/TextImageCards";
 import { bookingNav, contactNav } from "@/content/company";
 import { partners } from "@/content/partners";
 
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 const cardExtras: readonly Pick<
-  PartnerCard,
+  TextImageCard,
   "tag" | "image" | "imagePosition"
 >[] = [
   { tag: "Legal", image: consultHero, imagePosition: "30% center" },
@@ -36,10 +36,14 @@ const cardExtras: readonly Pick<
   { tag: "On site", image: databaseImage },
 ];
 
-const cards: readonly PartnerCard[] = partners.types.map((type, index) => ({
-  ...type,
+const cards: readonly TextImageCard[] = partners.types.map((type, index) => ({
   ...cardExtras[index % cardExtras.length],
+  title: type.title,
+  tagline: type.tagline,
+  body: type.roles.join(" · "),
   href: contactNav.href,
+  linkLabel: "Partner with us",
+  linkContext: `as one of our ${type.title}`,
 }));
 
 const headingClass =
@@ -199,7 +203,7 @@ export default function PartnersPage() {
             </PillLink>
           </div>
           <div className="mt-12 sm:mt-16">
-            <PartnerNetworkCards cards={cards} />
+            <TextImageCards cards={cards} />
           </div>
         </Container>
       </section>

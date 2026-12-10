@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ShieldCheck } from "lucide-react";
-import skyline from "@/assets/images/hero-lagos-skyline.jpg";
+import homeHero from "@/assets/images/home-hero.jpg";
 import { PillLink } from "@/components/ui/PillLink";
 import { RotatingBadge } from "@/components/ui/RotatingBadge";
 import { bookingNav } from "@/content/company";
@@ -18,13 +18,13 @@ export function HomeHero() {
     >
       <div className="relative isolate flex flex-1 flex-col overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem]">
         <Image
-          src={skyline}
+          src={homeHero}
           alt=""
           fill
           priority
           placeholder="blur"
           sizes="100vw"
-          className="-z-20 object-cover object-[70%_center]"
+          className="-z-20 object-cover object-[45%_center]"
         />
         <div
           aria-hidden="true"
