@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from "vitest";
-import { deliverEnquiry, parseEnquiry, type Enquiry } from "@/lib/enquiry";
+import { describe, expect, it } from "vitest";
+import { parseEnquiry, type Enquiry } from "@/lib/enquiry";
 
 function formDataFrom(fields: Record<string, string>): FormData {
   const formData = new FormData();
@@ -89,58 +89,5 @@ describe("parseEnquiry", () => {
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(result.fieldErrors.message).toBeDefined();
-  });
-});
-
-describe("deliverEnquiry", () => {
-  it("reports not-configured when no webhook URL is set, without calling fetch", async () => {
-    const fetchImpl = vi.fn();
-
-    const result = await deliverEnquiry(validEnquiry, {
-      webhookUrl: undefined,
-      fetchImpl,
-    });
-
-    expect(result).toEqual({ ok: false, reason: "not-configured" });
-    expect(fetchImpl).not.toHaveBeenCalled();
-  });
-
-  it("posts the enquiry as JSON to the webhook and reports success", async () => {
-    const fetchImpl = vi.fn().mockResolvedValue(new Response(null, { status: 200 }));
-
-    const result = await deliverEnquiry(validEnquiry, {
-      webhookUrl: "https://hooks.example.com/enquiries",
-      fetchImpl,
-    });
-
-    expect(result).toEqual({ ok: true });
-    expect(fetchImpl).toHaveBeenCalledTimes(1);
-    const [url, init] = fetchImpl.mock.calls[0];
-    expect(url).toBe("https://hooks.example.com/enquiries");
-    expect(init.method).toBe("POST");
-    expect(init.headers).toEqual({ "Content-Type": "application/json" });
-    expect(JSON.parse(init.body)).toEqual(validEnquiry);
-  });
-
-  it("reports failure when the webhook responds with an error status", async () => {
-    const fetchImpl = vi.fn().mockResolvedValue(new Response(null, { status: 502 }));
-
-    const result = await deliverEnquiry(validEnquiry, {
-      webhookUrl: "https://hooks.example.com/enquiries",
-      fetchImpl,
-    });
-
-    expect(result).toEqual({ ok: false, reason: "failed", detail: "HTTP 502" });
-  });
-
-  it("reports failure when the request throws", async () => {
-    const fetchImpl = vi.fn().mockRejectedValue(new Error("network down"));
-
-    const result = await deliverEnquiry(validEnquiry, {
-      webhookUrl: "https://hooks.example.com/enquiries",
-      fetchImpl,
-    });
-
-    expect(result).toEqual({ ok: false, reason: "failed", detail: "network down" });
   });
 });

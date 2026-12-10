@@ -7,7 +7,6 @@ import {
   optionalPhoneSchema,
   readFields,
 } from "@/lib/form-data";
-import { postJson, type DeliveryOptions, type DeliveryResult } from "@/lib/webhook";
 
 export { HONEYPOT_FIELD } from "@/lib/form-data";
 
@@ -24,7 +23,10 @@ export const ENQUIRY_TOPICS = {
 export type EnquiryTopic = keyof typeof ENQUIRY_TOPICS;
 
 const MESSAGE_MAX_LENGTH = 2000;
-const topicKeys = Object.keys(ENQUIRY_TOPICS) as [EnquiryTopic, ...EnquiryTopic[]];
+const topicKeys = Object.keys(ENQUIRY_TOPICS) as [
+  EnquiryTopic,
+  ...EnquiryTopic[],
+];
 
 const enquirySchema = z.object({
   name: nameSchema,
@@ -35,14 +37,23 @@ const enquirySchema = z.object({
     .string()
     .trim()
     .min(10, "Please tell us a little more (at least 10 characters).")
-    .max(MESSAGE_MAX_LENGTH, `Please keep your message under ${MESSAGE_MAX_LENGTH} characters.`),
+    .max(
+      MESSAGE_MAX_LENGTH,
+      `Please keep your message under ${MESSAGE_MAX_LENGTH} characters.`,
+    ),
 });
 
 export type Enquiry = z.infer<typeof enquirySchema>;
 export type EnquiryField = keyof Enquiry;
 export type FieldErrors = Partial<Record<EnquiryField, string>>;
 
-export const ENQUIRY_FIELDS = ["name", "email", "phone", "topic", "message"] as const;
+export const ENQUIRY_FIELDS = [
+  "name",
+  "email",
+  "phone",
+  "topic",
+  "message",
+] as const;
 
 export type ParseResult =
   | { ok: true; enquiry: Enquiry }
@@ -57,13 +68,8 @@ export function parseEnquiry(formData: FormData): ParseResult {
   if (result.success) {
     return { ok: true, enquiry: result.data };
   }
-  return { ok: false, fieldErrors: firstErrorPerField<EnquiryField>(result.error.issues) };
-}
-
-/** Sends a general enquiry as JSON to the configured webhook. */
-export function deliverEnquiry(
-  enquiry: Enquiry,
-  options: DeliveryOptions,
-): Promise<DeliveryResult> {
-  return postJson(enquiry, options);
+  return {
+    ok: false,
+    fieldErrors: firstErrorPerField<EnquiryField>(result.error.issues),
+  };
 }

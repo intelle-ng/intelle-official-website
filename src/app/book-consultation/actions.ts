@@ -4,12 +4,12 @@ import { TURNSTILE_ACTIONS } from "@/lib/turnstile";
 import { checkTurnstile } from "@/lib/turnstile-server";
 import {
   CONSULTATION_FIELDS,
-  deliverConsultation,
   parseConsultation,
   todayInLagos,
   type ConsultationFieldErrors,
 } from "@/lib/consultation";
 import { readFields } from "@/lib/form-data";
+import { deliverConsultation, formDeliveryOptions } from "@/lib/form-delivery";
 
 export type ConsultationFormState = {
   status: "idle" | "success" | "error";
@@ -63,11 +63,14 @@ export async function requestConsultation(
     };
   }
 
-  // Bookings can go to their own destination (e.g. a calendar tool); otherwise they share the contact webhook.
-  const delivery = await deliverConsultation(parsed.consultation, {
-    webhookUrl:
+  // Emailed to the team via Resend. Without Resend, bookings can go to their own
+  // webhook (e.g. a calendar tool) or share the contact webhook.
+  const delivery = await deliverConsultation(
+    parsed.consultation,
+    formDeliveryOptions(
       process.env.CONSULTATION_WEBHOOK_URL || process.env.CONTACT_WEBHOOK_URL,
-  });
+    ),
+  );
 
   if (!delivery.ok) {
     console.error(
